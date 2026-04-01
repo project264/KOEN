@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  /* === KOEN Brand Colors === */
+  --color-koen-black: #0A0A0A;
+  --color-koen-charcoal: #1A1A1A;
+  --color-koen-graphite: #2C2C2C;
+  --color-koen-slate: #3D3D3D;
+  --color-koen-ash: #6B6B6B;
+  --color-koen-silver: #A8A8A8;
+  --color-koen-mist: #E8E8E8;
+  --color-koen-white: #F8F8F6;
+  --color-koen-gold: #C8A96E;
+  --color-koen-gold-light: #E5C98A;
+  --color-koen-gold-dark: #A68A4A;
+  --color-koen-earth: #4A3728;
+  --color-koen-bark: #2E2318;
+  --color-koen-moss: #2A3A2E;
+  --color-koen-forest: #1C2B1F;
+  --color-koen-stone: #6B5E52;
+  --color-koen-sand: #C4B49A;
+  --color-koen-cream: #F2EDE6;
+
+  /* === Division Colors === */
+  --color-landworks-primary: #1C2B1F;
+  --color-landworks-secondary: #2A3A2E;
+  --color-landworks-accent: #4A7C59;
+  --color-landworks-highlight: #6B9B7A;
+  --color-landworks-dark: #0F1A12;
+  --color-landworks-muted: #3D5045;
+
+  --color-outdoor-primary: #1A1410;
+  --color-outdoor-secondary: #2E2318;
+  --color-outdoor-accent: #C8A96E;
+  --color-outdoor-highlight: #E5C98A;
+  --color-outdoor-dark: #0A0805;
+  --color-outdoor-muted: #5C4A3A;
+
+  /* === Typography === */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* === Custom Spacing === */
+  --spacing-18: 4.5rem;
+  --spacing-88: 22rem;
+  --spacing-100: 25rem;
+  --spacing-112: 28rem;
+  --spacing-128: 32rem;
+
+  /* === Letter Spacing === */
+  --tracking-widest-xl: 0.3em;
+  --tracking-widest-2xl: 0.5em;
+
+  /* === Max Width === */
+  --container-8xl: 88rem;
+  --container-9xl: 96rem;
+
+  /* === Shadows === */
+  --shadow-gold: 0 0 40px rgba(200, 169, 110, 0.15);
+  --shadow-gold-lg: 0 0 80px rgba(200, 169, 110, 0.2);
+  --shadow-card: 0 4px 40px rgba(0,0,0,0.08);
+  --shadow-elevated: 0 20px 80px rgba(0,0,0,0.2);
+
+  /* === Animations === */
+  --animate-fade-in: fadeIn 0.6s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+/* === Base Styles === */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-koen-black);
+  color: var(--color-koen-white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(200, 169, 110, 0.3);
+  color: var(--color-koen-white);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-koen-charcoal); }
+::-webkit-scrollbar-thumb { background: rgba(200,169,110,0.5); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-koen-gold); }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* === Utility Classes === */
+.section-padding {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+@media (min-width: 768px) {
+  .section-padding { padding-top: 7rem; padding-bottom: 7rem; }
+}
+@media (min-width: 1024px) {
+  .section-padding { padding-top: 9rem; padding-bottom: 9rem; }
+}
+
+.container-wide {
+  max-width: 88rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .container-wide { padding-left: 3rem; padding-right: 3rem; }
+}
+
+.container-default {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .container-default { padding-left: 3rem; padding-right: 3rem; }
+}
+
+.container-narrow {
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-koen-gold), var(--color-koen-gold-light), var(--color-koen-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.divider-gold {
+  width: 4rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-koen-gold), transparent);
+}
+
+.divider-gold-left {
+  width: 4rem;
+  height: 1px;
+  background: linear-gradient(to right, var(--color-koen-gold), transparent);
+}
+
+/* Animated underline */
+.animated-underline {
+  position: relative;
+}
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s ease;
+}
+.animated-underline:hover::after {
+  width: 100%;
+}
+
+/* Marquee */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 40s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
